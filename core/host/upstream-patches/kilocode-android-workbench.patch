@@ -1,0 +1,424 @@
+diff --git a/apps/desktop/src/main/kernel/plugins.ts b/apps/desktop/src/main/kernel/plugins.ts
+index 59c8f32..ec1f825 100644
+--- a/apps/desktop/src/main/kernel/plugins.ts
++++ b/apps/desktop/src/main/kernel/plugins.ts
+@@ -3,8 +3,6 @@ import path from "node:path";
+ 
+ import { BUNDLED_PLUGINS, webPluginIds, withEntries } from "@kilo-desktop/bundled-plugins";
+ import type { PluginEntry, PluginRegistration } from "@kilo-desktop/kernel";
+-import anacondaManifest from "@kilo-desktop/plugin-anaconda/plugin.json";
+-import { anacondaMainEntry } from "@kilo-desktop/plugin-anaconda/main";
+ import browserManifest from "@kilo-desktop/plugin-browser/plugin.json";
+ import { browserMainEntry } from "@kilo-desktop/plugin-browser/main";
+ import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
+@@ -13,18 +11,12 @@ import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
+ import { coreMainEntry } from "@kilo-desktop/plugin-core/main";
+ import filesManifest from "@kilo-desktop/plugin-files/plugin.json";
+ import { filesMainEntry } from "@kilo-desktop/plugin-files/main";
+-import environmentsManifest from "@kilo-desktop/plugin-environments/plugin.json";
+-import { environmentsMainEntry } from "@kilo-desktop/plugin-environments/main";
+ import gitManifest from "@kilo-desktop/plugin-git/plugin.json";
+ import { gitMainEntry } from "@kilo-desktop/plugin-git/main";
+ import localInferenceManifest from "@kilo-desktop/plugin-local-inference/plugin.json";
+ import { localInferenceMainEntry } from "@kilo-desktop/plugin-local-inference/main";
+ import marketplaceManifest from "@kilo-desktop/plugin-marketplace/plugin.json";
+ import { marketplaceMainEntry } from "@kilo-desktop/plugin-marketplace/main";
+-import nvidiaManifest from "@kilo-desktop/plugin-nvidia/plugin.json";
+-import { nvidiaMainEntry } from "@kilo-desktop/plugin-nvidia/main";
+-import notebookManifest from "@kilo-desktop/plugin-notebook/plugin.json";
+-import { notebookMainEntry } from "@kilo-desktop/plugin-notebook/main";
+ import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
+ import { shellMainEntry } from "@kilo-desktop/plugin-shell/main";
+ import terminalManifest from "@kilo-desktop/plugin-terminal/plugin.json";
+@@ -44,12 +36,8 @@ export const MAIN_ENTRIES: Readonly<Record<string, PluginEntry>> = {
+ 	[filesManifest.id]: filesMainEntry,
+ 	[terminalManifest.id]: terminalMainEntry,
+ 	[browserManifest.id]: browserMainEntry,
+-	[notebookManifest.id]: notebookMainEntry,
+ 	[marketplaceManifest.id]: marketplaceMainEntry,
+ 	[localInferenceManifest.id]: localInferenceMainEntry,
+-	[environmentsManifest.id]: environmentsMainEntry,
+-	[anacondaManifest.id]: anacondaMainEntry,
+-	[nvidiaManifest.id]: nvidiaMainEntry,
+ 	[boardManifest.id]: boardMainEntry,
+ };
+ 
+@@ -57,8 +45,6 @@ export const MAIN_ENTRIES: Readonly<Record<string, PluginEntry>> = {
+ const ASSET_PACKAGES: Readonly<Record<string, string>> = {
+ 	[coreManifest.id]: "@kilo-desktop/plugin-core",
+ 	[terminalManifest.id]: "@kilo-desktop/plugin-terminal",
+-	[notebookManifest.id]: "@kilo-desktop/plugin-notebook",
+-	[environmentsManifest.id]: "@kilo-desktop/plugin-environments",
+ };
+ 
+ export function mainRegistrations(): PluginRegistration[] {
+diff --git a/apps/web/src/kernel/plugins.ts b/apps/web/src/kernel/plugins.ts
+index 7ae3cae..fb1c239 100644
+--- a/apps/web/src/kernel/plugins.ts
++++ b/apps/web/src/kernel/plugins.ts
+@@ -1,6 +1,4 @@
+ import type { PluginEntry } from "@kilo-desktop/kernel";
+-import anacondaManifest from "@kilo-desktop/plugin-anaconda/plugin.json";
+-import { anacondaWebEntry } from "@kilo-desktop/plugin-anaconda/web";
+ import browserManifest from "@kilo-desktop/plugin-browser/plugin.json";
+ import { browserWebEntry } from "@kilo-desktop/plugin-browser/web";
+ import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
+@@ -9,8 +7,6 @@ import developerManifest from "@kilo-desktop/plugin-developer/plugin.json";
+ import { developerWebEntry } from "@kilo-desktop/plugin-developer/web";
+ import domainMapManifest from "@kilo-desktop/plugin-domain-map/plugin.json";
+ import { domainMapWebEntry } from "@kilo-desktop/plugin-domain-map/web";
+-import environmentsManifest from "@kilo-desktop/plugin-environments/plugin.json";
+-import { environmentsWebEntry } from "@kilo-desktop/plugin-environments/web";
+ import filesManifest from "@kilo-desktop/plugin-files/plugin.json";
+ import { filesWebEntry } from "@kilo-desktop/plugin-files/web";
+ import gitManifest from "@kilo-desktop/plugin-git/plugin.json";
+@@ -19,8 +15,6 @@ import localInferenceManifest from "@kilo-desktop/plugin-local-inference/plugin.
+ import { localInferenceWebEntry } from "@kilo-desktop/plugin-local-inference/web";
+ import marketplaceManifest from "@kilo-desktop/plugin-marketplace/plugin.json";
+ import { marketplaceWebEntry } from "@kilo-desktop/plugin-marketplace/web";
+-import notebookManifest from "@kilo-desktop/plugin-notebook/plugin.json";
+-import { notebookWebEntry } from "@kilo-desktop/plugin-notebook/web";
+ import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
+ import { shellWebEntry } from "@kilo-desktop/plugin-shell/web";
+ import terminalManifest from "@kilo-desktop/plugin-terminal/plugin.json";
+@@ -39,11 +33,8 @@ export const WEB_ENTRIES: Readonly<Record<string, PluginEntry>> = {
+ 	[filesManifest.id]: filesWebEntry,
+ 	[terminalManifest.id]: terminalWebEntry,
+ 	[browserManifest.id]: browserWebEntry,
+-	[notebookManifest.id]: notebookWebEntry,
+ 	[marketplaceManifest.id]: marketplaceWebEntry,
+ 	[localInferenceManifest.id]: localInferenceWebEntry,
+-	[environmentsManifest.id]: environmentsWebEntry,
+-	[anacondaManifest.id]: anacondaWebEntry,
+ 	[boardManifest.id]: boardWebEntry,
+ 	[developerManifest.id]: developerWebEntry,
+ 	[domainMapManifest.id]: domainMapWebEntry,
+diff --git a/packages/bundled-plugins/src/plugins.ts b/packages/bundled-plugins/src/plugins.ts
+index c80f62a..d415c89 100644
+--- a/packages/bundled-plugins/src/plugins.ts
++++ b/packages/bundled-plugins/src/plugins.ts
+@@ -8,18 +8,10 @@ import filesManifest from "@kilo-desktop/plugin-files/plugin.json";
+ import { FILES_DEFINITIONS } from "@kilo-desktop/plugin-files/contracts";
+ import gitManifest from "@kilo-desktop/plugin-git/plugin.json";
+ import { GIT_DEFINITIONS } from "@kilo-desktop/plugin-git/contracts";
+-import notebookManifest from "@kilo-desktop/plugin-notebook/plugin.json";
+-import { NOTEBOOK_DEFINITIONS } from "@kilo-desktop/plugin-notebook/contracts";
+ import marketplaceManifest from "@kilo-desktop/plugin-marketplace/plugin.json";
+ import { MARKETPLACE_DEFINITIONS } from "@kilo-desktop/plugin-marketplace/contracts";
+ import localInferenceManifest from "@kilo-desktop/plugin-local-inference/plugin.json";
+ import { LOCAL_INFERENCE_DEFINITIONS } from "@kilo-desktop/plugin-local-inference/contracts";
+-import environmentsManifest from "@kilo-desktop/plugin-environments/plugin.json";
+-import { ENVIRONMENTS_DEFINITIONS } from "@kilo-desktop/plugin-environments/contracts";
+-import anacondaManifest from "@kilo-desktop/plugin-anaconda/plugin.json";
+-import { ANACONDA_DEFINITIONS } from "@kilo-desktop/plugin-anaconda/contracts";
+-import nvidiaManifest from "@kilo-desktop/plugin-nvidia/plugin.json";
+-import { NVIDIA_DEFINITIONS } from "@kilo-desktop/plugin-nvidia/contracts";
+ import boardManifest from "@kilo-desktop/plugin-workspace-board/plugin.json";
+ import { BOARD_DEFINITIONS } from "@kilo-desktop/plugin-workspace-board/contracts";
+ import developerManifest from "@kilo-desktop/plugin-developer/plugin.json";
+@@ -48,12 +40,8 @@ export const BUNDLED_PLUGINS: readonly BundledPlugin[] = [
+ 	{ manifest: filesManifest, definitions: FILES_DEFINITIONS },
+ 	{ manifest: terminalManifest, definitions: TERMINAL_DEFINITIONS },
+ 	{ manifest: browserManifest, definitions: BROWSER_DEFINITIONS },
+-	{ manifest: notebookManifest, definitions: NOTEBOOK_DEFINITIONS },
+ 	{ manifest: marketplaceManifest, definitions: MARKETPLACE_DEFINITIONS },
+ 	{ manifest: localInferenceManifest, definitions: LOCAL_INFERENCE_DEFINITIONS },
+-	{ manifest: environmentsManifest, definitions: ENVIRONMENTS_DEFINITIONS },
+-	{ manifest: anacondaManifest, definitions: ANACONDA_DEFINITIONS },
+-	{ manifest: nvidiaManifest, definitions: NVIDIA_DEFINITIONS, mainOnly: true },
+ 	{ manifest: boardManifest, definitions: BOARD_DEFINITIONS },
+ 	{ manifest: developerManifest, definitions: DEVELOPER_DEFINITIONS },
+ 	{ manifest: domainMapManifest, definitions: DOMAIN_MAP_DEFINITIONS },
+diff --git a/plugins/browser/src/web/browser-guest-lease.ts b/plugins/browser/src/web/browser-guest-lease.ts
+index 1e5ba90..bf3eecc 100644
+--- a/plugins/browser/src/web/browser-guest-lease.ts
++++ b/plugins/browser/src/web/browser-guest-lease.ts
+@@ -13,25 +13,178 @@ type GuestEntry = {
+ 	webview: ElectronWebview;
+ 	references: number;
+ 	releaseTimer: number | undefined;
++	cleanup?: () => void;
+ };
+ 
+ export type BrowserGuestLease = GuestEntry & { release(): void };
+ 
+ const guests = new Map<string, GuestEntry>();
++let nextIframeGuestId = 10_000;
++
++function translateGuestSrc(rawUrl: string): string {
++	if (!rawUrl || rawUrl === "about:blank") return "about:blank";
++	if (rawUrl.startsWith("kilo-file://local/")) {
++		return `/__kl_local_file/${rawUrl.slice("kilo-file://local/".length)}`;
++	}
++	return rawUrl;
++}
+ 
+ // Removing the host disconnects its child <webview>, which synchronously runs
+ // Electron's internal disconnectedCallback. When the guest's webContents was
+ // already torn down, that callback throws `Invalid guestInstanceId`. The node is
+ // detached regardless, so the error is a benign teardown race and must not escape
+ // the release timer as an unhandled renderer error.
+-function removeGuestHost(host: HTMLDivElement): void {
++function removeGuestHost(entry: GuestEntry): void {
++	try {
++		entry.cleanup?.();
++	} catch {
++		// Ignore cleanup errors.
++	}
+ 	try {
+-		host.remove();
++		entry.host.remove();
+ 	} catch {
+ 		// Guest already destroyed; the host is detached either way.
+ 	}
+ }
+ 
++function createIframeGuest(host: HTMLDivElement, initialSrc: string): {
++	webview: ElectronWebview;
++	cleanup: () => void;
++} {
++	const guestId = ++nextIframeGuestId;
++	const wrapper = document.createElement("div") as unknown as ElectronWebview;
++	wrapper.className = "size-full";
++	wrapper.dataset.qaId = "browser-webview";
++
++	const iframe = document.createElement("iframe");
++	iframe.className = "size-full border-0 bg-white";
++	iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
++	iframe.src = translateGuestSrc(initialSrc);
++	wrapper.append(iframe);
++
++	let currentUrl = initialSrc === "about:blank" ? "" : initialSrc;
++	let zoomFactor = 1;
++	const historyStack: string[] = currentUrl ? [currentUrl] : [];
++	let historyIndex = currentUrl ? 0 : -1;
++
++	const reportState = (loading: boolean, titleOverride?: string) => {
++		let title = titleOverride ?? "";
++		if (!title) {
++			try {
++				title = iframe.contentDocument?.title || "";
++			} catch {
++				title = "";
++			}
++		}
++		if (!title && currentUrl) {
++			try {
++				title = new URL(currentUrl).host || currentUrl;
++			} catch {
++				title = currentUrl;
++			}
++		}
++		window.dispatchEvent(
++			new CustomEvent("__kl_browser_guest_state", {
++				detail: {
++					webContentsId: guestId,
++					url: currentUrl,
++					title,
++					loading,
++					canGoBack: historyIndex > 0,
++					canGoForward: historyIndex >= 0 && historyIndex < historyStack.length - 1,
++					zoomFactor,
++				},
++			}),
++		);
++	};
++
++	const applyZoom = (nextZoom: number) => {
++		zoomFactor = nextZoom;
++		iframe.style.zoom = String(nextZoom);
++		reportState(false);
++	};
++
++	const navigateTo = (url: string, pushHistory = true) => {
++		currentUrl = url === "about:blank" ? "" : url;
++		if (pushHistory && currentUrl) {
++			historyStack.splice(historyIndex + 1);
++			if (historyStack[historyStack.length - 1] !== currentUrl) {
++				historyStack.push(currentUrl);
++			}
++			historyIndex = historyStack.length - 1;
++		}
++		reportState(true);
++		iframe.src = translateGuestSrc(url || "about:blank");
++	};
++
++	wrapper.getWebContentsId = () => guestId;
++	wrapper.reload = () => {
++		if (!currentUrl) return;
++		reportState(true);
++		iframe.src = translateGuestSrc(currentUrl);
++	};
++
++	const onIframeLoad = () => {
++		reportState(false);
++		wrapper.dispatchEvent(new Event("dom-ready"));
++	};
++	iframe.addEventListener("load", onIframeLoad);
++
++	const onHostCmd = (event: Event) => {
++		const detail = (event as CustomEvent<{
++			webContentsId?: number;
++			action?: string;
++			url?: string;
++			zoomFactor?: number;
++		}>).detail;
++		if (!detail || detail.webContentsId !== guestId) return;
++		switch (detail.action) {
++			case "attach":
++				reportState(false);
++				break;
++			case "navigate":
++				if (typeof detail.url === "string") navigateTo(detail.url, true);
++				break;
++			case "reload":
++			case "hardReload":
++				wrapper.reload();
++				break;
++			case "goBack":
++				if (historyIndex > 0) {
++					historyIndex -= 1;
++					const prev = historyStack[historyIndex];
++					if (prev) navigateTo(prev, false);
++				}
++				break;
++			case "goForward":
++				if (historyIndex + 1 < historyStack.length) {
++					historyIndex += 1;
++					const next = historyStack[historyIndex];
++					if (next) navigateTo(next, false);
++				}
++				break;
++			case "setZoom":
++				if (typeof detail.zoomFactor === "number") applyZoom(detail.zoomFactor);
++				break;
++		}
++	};
++	window.addEventListener("__kl_browser_host_cmd", onHostCmd);
++
++	host.append(wrapper);
++	queueMicrotask(() => {
++		wrapper.dispatchEvent(new Event("did-attach"));
++		reportState(false);
++	});
++
++	return {
++		webview: wrapper,
++		cleanup: () => {
++			iframe.removeEventListener("load", onIframeLoad);
++			window.removeEventListener("__kl_browser_host_cmd", onHostCmd);
++		},
++	};
++}
++
+ function createGuest(instanceId: string, partition: string, src: string): GuestEntry {
+ 	const host = document.createElement("div");
+ 	host.dataset.browserWebviewHost = instanceId;
+@@ -41,7 +194,13 @@ function createGuest(instanceId: string, partition: string, src: string): GuestE
+ 		zIndex: "20",
+ 		backgroundColor: GUEST_CANVAS_COLOR,
+ 	});
+-	const webview = document.createElement("webview") as ElectronWebview;
++	const probe = document.createElement("webview") as Partial<ElectronWebview>;
++	if (typeof probe.getWebContentsId !== "function") {
++		const { webview, cleanup } = createIframeGuest(host, src);
++		document.body.append(host);
++		return { host, webview, references: 0, releaseTimer: undefined, cleanup };
++	}
++	const webview = probe as ElectronWebview;
+ 	webview.setAttribute("src", src);
+ 	webview.setAttribute("partition", partition);
+ 	webview.setAttribute("webpreferences", WEBVIEW_PREFERENCES);
+@@ -75,7 +234,7 @@ export function acquireBrowserGuest(
+ 			entry.releaseTimer = window.setTimeout(() => {
+ 				if (entry.references > 0 || guests.get(instanceId) !== entry) return;
+ 				guests.delete(instanceId);
+-				removeGuestHost(entry.host);
++				removeGuestHost(entry);
+ 			}, RELEASE_DELAY_MS);
+ 		},
+ 	};
+diff --git a/plugins/git/src/web/changes/use-patch-loader.ts b/plugins/git/src/web/changes/use-patch-loader.ts
+index 7a2e7d2..da314c7 100644
+--- a/plugins/git/src/web/changes/use-patch-loader.ts
++++ b/plugins/git/src/web/changes/use-patch-loader.ts
+@@ -301,13 +301,14 @@ export function usePatchLoader({
+ 				}
+ 
+ 				// Deliberately a raw fetch — see the hook doc comment.
+-				const response = await fetch(
+-					`kilo-git://diff/patch?cwd=${encodeURIComponent(workspaceDirectory)}${unlimited ? "&unlimited=1" : ""}`,
+-					{
+-						cache: "no-store",
+-						signal,
+-					},
+-				);
++				const patchUrl =
++					window.location.protocol === "http:" || window.location.protocol === "https:"
++						? `/__kl_protocol/kilo-git/diff/patch?cwd=${encodeURIComponent(workspaceDirectory)}${unlimited ? "&unlimited=1" : ""}`
++						: `kilo-git://diff/patch?cwd=${encodeURIComponent(workspaceDirectory)}${unlimited ? "&unlimited=1" : ""}`;
++				const response = await fetch(patchUrl, {
++					cache: "no-store",
++					signal,
++				});
+ 
+ 				if (!response.ok) {
+ 					const detail = (await response.text()).trim();
+diff --git a/plugins/terminal/src/frame/main.ts b/plugins/terminal/src/frame/main.ts
+index f616dd5..884f505 100644
+--- a/plugins/terminal/src/frame/main.ts
++++ b/plugins/terminal/src/frame/main.ts
+@@ -3,16 +3,19 @@ import { terminalKeyPlatformFrom } from "./terminal-key-bindings.js";
+ import "./styles.css";
+ 
+ const ALLOWED_PARENT_PROTOCOLS = new Set(["kilo-desktop:", "kilo-desktop-dev:"]);
++const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost"]);
+ 
+ function trustedParentOriginFrom(href: string): string {
+ 	const parentOrigin = new URL(href).searchParams.get("parentOrigin");
+ 	const parentUrl = parentOrigin ? new URL(parentOrigin) : null;
+-	if (
+-		!parentUrl ||
+-		!ALLOWED_PARENT_PROTOCOLS.has(parentUrl.protocol) ||
+-		parentUrl.host !== "app" ||
+-		`${parentUrl.protocol}//${parentUrl.host}` !== parentOrigin
+-	) {
++	if (!parentUrl || `${parentUrl.protocol}//${parentUrl.host}` !== parentOrigin) {
++		throw new Error("The terminal frame requires its trusted desktop parent origin.");
++	}
++	const isDesktop = ALLOWED_PARENT_PROTOCOLS.has(parentUrl.protocol) && parentUrl.host === "app";
++	const isLoopback =
++		(parentUrl.protocol === "http:" || parentUrl.protocol === "https:") &&
++		LOOPBACK_HOSTS.has(parentUrl.hostname);
++	if (!isDesktop && !isLoopback) {
+ 		throw new Error("The terminal frame requires its trusted desktop parent origin.");
+ 	}
+ 	return parentOrigin;
+diff --git a/plugins/terminal/src/web/terminal-frame-bridge.ts b/plugins/terminal/src/web/terminal-frame-bridge.ts
+index 7937d8d..af85e37 100644
+--- a/plugins/terminal/src/web/terminal-frame-bridge.ts
++++ b/plugins/terminal/src/web/terminal-frame-bridge.ts
+@@ -8,6 +8,7 @@ import {
+ } from "../contracts/frame.js";
+ 
+ const DESKTOP_PROTOCOLS = new Set(["kilo-desktop:", "kilo-desktop-dev:"]);
++const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost"]);
+ 
+ export function terminalOriginFrom(appOrigin: string): string | undefined {
+ 	let url: URL;
+@@ -16,8 +17,13 @@ export function terminalOriginFrom(appOrigin: string): string | undefined {
+ 	} catch {
+ 		return undefined;
+ 	}
+-	if (!DESKTOP_PROTOCOLS.has(url.protocol) || url.host !== "app") return undefined;
+-	return `${url.protocol}//${TERMINAL_HOST}`;
++	if (DESKTOP_PROTOCOLS.has(url.protocol) && url.host === "app") {
++		return `${url.protocol}//${TERMINAL_HOST}`;
++	}
++	if ((url.protocol === "http:" || url.protocol === "https:") && LOOPBACK_HOSTS.has(url.hostname)) {
++		return `${url.protocol}//${url.host}/__kl_embedded/${TERMINAL_HOST}`;
++	}
++	return undefined;
+ }
+ 
+ export function terminalFrameSrcFor(

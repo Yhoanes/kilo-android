@@ -1,0 +1,76 @@
+#!/system/bin/sh
+RBIN="${0%/*}"; [ "$RBIN" = "$0" ] && RBIN="."; RBIN="$(cd "$RBIN" && pwd)"
+RT="$(cd "$RBIN/.." && pwd)"
+FILES_DIR="$(cd "$RT/.." && pwd)"
+unset LD_LIBRARY_PATH
+unset LD_PRELOAD
+unset NODE_OPTIONS
+if ! /system/bin/grep -q "atomics" /proc/cpuinfo 2>/dev/null; then
+  if [ -f "$RT/lib/liblse_compat.so" ]; then
+    export LD_PRELOAD="$RT/lib/liblse_compat.so"
+  fi
+fi
+export HOME="${HOME:-$FILES_DIR}"
+export PREFIX="${PREFIX:-$FILES_DIR/usr}"
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+export KILO_DATA_DIR="${KILO_DATA_DIR:-$FILES_DIR/.kilo}"
+export KL_ANDROID_LAUNCH_SIGNAL="1"
+export NODE_COMPILE_CACHE="${NODE_COMPILE_CACHE:-$FILES_DIR/.cache/v8-compile-cache}"
+export SSL_CERT_FILE="${SSL_CERT_FILE:-$RT/certs/ca-certificates.crt}"
+export CURL_CA_BUNDLE="${CURL_CA_BUNDLE:-$RT/certs/ca-certificates.crt}"
+export NODE_EXTRA_CA_CERTS="${NODE_EXTRA_CA_CERTS:-$RT/certs/ca-certificates.crt}"
+export SHELL="${SHELL:-$RBIN/bash}"
+export KL_SHELL_PATH="${KL_SHELL_PATH:-$SHELL}"
+export BROWSER="${BROWSER:-$RBIN/xdg-open}"
+
+if [ -x "$RBIN/kilo" ] && [ -x "$RT/kilo-cli/kilo" ]; then
+  export KILO_CODE_CLI_PATH="$RBIN/kilo"
+elif [ -x "$RT/kilo-cli/kilo" ]; then
+  export KILO_CODE_CLI_PATH="$RT/kilo-cli/kilo"
+elif [ -x "$RT/kilo-cli/bin/kilo" ]; then
+  export KILO_CODE_CLI_PATH="$RT/kilo-cli/bin/kilo"
+fi
+
+APP_DIR="$RT/kilo-app"
+export NODE_PATH="$APP_DIR/node_modules"
+
+HOST="127.0.0.1"
+PORT="45257"
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --host)
+      HOST="$2"
+      shift 2
+      ;;
+    --port)
+      PORT="$2"
+      shift 2
+      ;;
+    --workspace)
+      export KL_SERVER_WORKSPACE="$2"
+      shift 2
+      ;;
+    --token)
+      export KL_SERVER_AUTH_TOKEN="$2"
+      shift 2
+      ;;
+    --no-open)
+      shift
+      ;;
+    *)
+      shift
+      ;;
+  esac
+done
+
+export KL_SERVER_WORKSPACE="${KL_SERVER_WORKSPACE:-$FILES_DIR/workspace}"
+
+/system/bin/mkdir -p "$TMPDIR" "$KILO_DATA_DIR" "$KILO_DATA_DIR/bin" "$FILES_DIR/.config/kilo/skills" "$NODE_COMPILE_CACHE" 2>/dev/null || true
+
+cd "$APP_DIR" || exit 1
+if [ -f "$APP_DIR/android-preload.mjs" ]; then
+  exec "$RT/lib/ld-linux-aarch64.so.1" --library-path "$RT/lib" "$RT/bin/node.elf" --import "$APP_DIR/android-preload.mjs" "$APP_DIR/kilo-serve.mjs" --host "$HOST" --port "$PORT"
+else
+  exec "$RT/lib/ld-linux-aarch64.so.1" --library-path "$RT/lib" "$RT/bin/node.elf" "$APP_DIR/kilo-serve.mjs" --host "$HOST" --port "$PORT"
+fi

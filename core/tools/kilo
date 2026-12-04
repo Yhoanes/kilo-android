@@ -1,0 +1,13 @@
+#!/system/bin/sh
+RBIN="${0%/*}"; [ "$RBIN" = "$0" ] && RBIN="."; RBIN="$(cd "$RBIN" && pwd)"
+RT="$(cd "$RBIN/.." && pwd)"
+unset NODE_OPTIONS
+unset NODE_PATH
+unset NODE_COMPILE_CACHE
+if [ -x "$RT/kilo-cli/kilo" ]; then
+  exec "$RT/kilo-cli/kilo" "$@"
+elif [ -x "$RT/kilo-cli/bin/kilo" ]; then
+  exec "$RT/kilo-cli/bin/kilo" "$@"
+fi
+echo "kilo: bundled ARM64 Kilo CLI not found in $RT/kilo-cli" >&2
+exit 127

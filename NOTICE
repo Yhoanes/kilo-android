@@ -1,0 +1,11 @@
+Kilo for Android (com.kl.ide)
+Copyright (c) 2026 Yhoanes (https://github.com/Yhoanes/kilo-android)
+Created and engineered by Yhoanes. Non-commercial use only; attribution mandatory.
+
+This product bundles and adapts software and open-source components:
+1. Kilo Desktop & Kilo CLI (@kilocode/cli-linux-arm64 v7.8.40) — Kilo Org (https://kilo.ai / Apache License 2.0).
+2. Node.js Runtime (v24.22.3 LTS) — Copyright Node.js contributors (MIT License).
+3. Zstandard (libzstd) — Copyright Meta Platforms, Inc. and affiliates (BSD License).
+4. GNU C Library (glibc 2.44 ARM64) & libstdc++6 — Free Software Foundation (LGPL v2.1+ / GPLv3 with GCC Runtime Library Exception).
+5. Bionic Userspace Bootstrap, Ghostty-Web WASM, Ripgrep, Better-SQLite3, Node-PTY & Parcel Watcher — Termux Team / Ghostty / BurntSushi / WiseLibs / Microsoft / Parcel (MIT / BSD / GPLv3).
+6. Shizuku rish Bridge — RikkaApps (Apache License 2.0).
