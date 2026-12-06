@@ -1,0 +1,24 @@
+#!/system/bin/sh
+RBIN="${0%/*}"; [ "$RBIN" = "$0" ] && RBIN="."; RBIN="$(cd "$RBIN" && pwd)"
+RT="$(cd "$RBIN/.." && pwd)"
+FILES_DIR="$(cd "$RT/.." && pwd)"
+export HOME="${HOME:-$FILES_DIR}"
+export PREFIX="${PREFIX:-$FILES_DIR/usr}"
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+export LD_LIBRARY_PATH="$PREFIX/lib"
+unset LD_PRELOAD
+export GIT_EXEC_PATH="$PREFIX/libexec/git-core"
+export GIT_TEMPLATE_DIR="$PREFIX/share/git-core/templates"
+export GIT_SSL_CAINFO="${GIT_SSL_CAINFO:-$RT/certs/ca-certificates.crt}"
+export SSL_CERT_FILE="${SSL_CERT_FILE:-$RT/certs/ca-certificates.crt}"
+export CURL_CA_BUNDLE="${CURL_CA_BUNDLE:-$RT/certs/ca-certificates.crt}"
+export GIT_CONFIG_NOSYSTEM=1
+
+# Wait up to 4s on cold first boot if EnvInstaller is still finishing extraction
+i=0
+while [ ! -x "$PREFIX/bin/git" ] && [ "$i" -lt 40 ]; do
+  /system/bin/sleep 0.1 2>/dev/null || sleep 1
+  i=$((i + 1))
+done
+
+exec "$PREFIX/bin/git" "$@"

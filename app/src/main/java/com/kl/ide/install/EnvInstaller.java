@@ -38,6 +38,7 @@ public final class EnvInstaller {
         File prefix = prefix(context);
         return new File(prefix, EnvPaths.MARKER).isFile()
                 && new File(prefix, EnvPaths.BASH_REL).exists()
+                && new File(prefix, "bin/git").exists()
                 && new File(prefix, "lib").isDirectory();
     }
 

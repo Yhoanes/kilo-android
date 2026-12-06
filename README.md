@@ -9,7 +9,7 @@
   </p>
 
   <p>
-    <code>v1.0.0-r1</code> &bull;
+    <code>v1.0.0-r2</code> &bull;
     <code>Android 9.0+ (API 28+)</code> &bull;
     <code>Direct Kernel execve() ARM64</code> &bull;
     <code>Kilo Desktop 13-Plugin Kernel + Ghostty WASM PTY</code><br />
@@ -39,7 +39,7 @@
 
 **Kilo for Android** is a standalone, native `arm64-v8a` Android port of the complete **Kilo Desktop** agentic IDE workbench (`kilo.core`, `kilo.shell`, `kilo.work-sessions`, `kilo.chat`, `kilo.git`, `kilo.files`, `kilo.terminal`, `kilo.browser`, `kilo.marketplace`, `kilo.local-inference`, `kilo.workspace-board`, `kilo.developer`, and `kilo.domain-map`) paired with the official native **`@kilocode/cli-linux-arm64` (`v7.8.40`)** agent engine. Rather than wrapping a remote web shell or running inside `PRoot`, QEMU, or Termux, the entire Kilo Desktop kernel, local Kilo CLI agent server, SQLite state engine, PTY terminal multiplexer, Git diff engine, local GGUF inference router, and MCP plugin host execute **directly on the Android Linux kernel (`execve()`)** inside the application's private sandbox (`com.kl.ide`, loopback port `45257`).
 
-By preserving exact 10-byte package-prefix parity (`len("com.kl.ide") == len("com.termux") == 10`), the first-run native Rust + Zstandard bootstrap engine (`libkl_bootstrap.so`, 16 KB page-aligned for Android 15/16) streams `ZIP_STORED` archives directly from the APK via zero-copy `mmap()`, provisioning an isolated ARM64 `glibc 2.44` + Node.js `v24.22.3` (`ABI 137`) runtime and unmodified Bun-compiled `kilo.elf` (`v7.8.40`) alongside a complete Bionic Linux CLI toolchain (`bash`, `rg`, `kl-box`, `pkg`/`apt`, and Shizuku `rish`).
+By preserving exact 10-byte package-prefix parity (`len("com.kl.ide") == len("com.termux") == 10`), the first-run native Rust + Zstandard bootstrap engine (`libkl_bootstrap.so`, 16 KB page-aligned for Android 15/16) streams `ZIP_STORED` archives directly from the APK via zero-copy `mmap()`, provisioning an isolated ARM64 `glibc 2.44` + Node.js `v24.22.3` (`ABI 137`) runtime and unmodified Bun-compiled `kilo.elf` (`v7.8.40`) alongside a complete Bionic Linux CLI toolchain (`git`, `bash`, `rg`, `kl-box`, `pkg`/`apt`, and Shizuku `rish`).
 
 ```mermaid
 flowchart TB
@@ -58,7 +58,7 @@ flowchart TB
     end
 
     subgraph USR["Standalone Bionic &amp; Rust Userspace ($PREFIX = /data/data/com.kl.ide/files/usr)"]
-        BOX["kl-box (Rust Multicall) + bash + ripgrep + pkg/apt"]
+        BOX["kl-box (Rust Multicall) + git + bash + ripgrep + pkg/apt"]
         PLUGS["17 Native ARM64 Rust MCP Servers &amp; Skills<br/>Craft Anything + Ghidra, Blender 3D, PeakCut, Remotion, ARTEX, Godot, Unity"]
         RISH["Optional Shizuku / ADB Bridge rish (uid=2000 Shell)"]
     end
@@ -87,7 +87,7 @@ flowchart TB
 | **100% Native UI Integration** | Zero bolted-on floating buttons or custom wrapper modals: all **17 ARM64 MCP plugins** live directly inside **Settings &rarr; Agent Behavior** (`Kilo Marketplace`), **OTA updates** run natively inside **Settings &rarr; About &rarr; Check for updates** (`kernel/updater`), and **Pure black (OLED)** sits as a native switch row inside **Settings &rarr; Appearance**. |
 | **Rust Zero-Copy `mmap()` Bootstrap** | `libkl_bootstrap.so` (compiled with `-C target-feature=-lse` and `-Wl,-z,max-page-size=16384` for universal ARMv8.0+ and Android 15/16 16 KB page compatibility) streams `kilo-core.tar.zst` and `bootstrap.tar.zst` directly out of the APK in ~2 seconds on first launch. |
 | **Hardware Keystore &amp; Device OAuth** | `SecretStore.java` + `KernelKeychain` seal API keys and credentials with `AES-256-GCM`, while Device OAuth automatically launches Chrome Custom Tabs and returns seamlessly to the workbench (`kilo-desktop://` / `kilocode://` / `kilo://`). |
-| **Adaptive Tablet/Phone Touch Chrome** | `__kl_android_boot.js` removes desktop titlebar dead zones, refines touch-first sidebar collapse and split-pane/carousel gestures, integrates Android SAF directory picking (`KernelDialogs.open`), and supports **EN / ES / ZH / AR (`dir="rtl"`)**. |
+| **Adaptive Tablet/Phone Touch Chrome** | Responsive mobile `Sheet` side drawer (`< 768px`), 100% full-width `Changes` Diff Viewer &amp; workspace tabs on phones, adaptive Settings layouts, Android SAF directory picking (`KernelDialogs.open`), and **EN / ES / ZH / AR (`dir="rtl"`)**. |
 | **Native RSA-4096 GitHub Releases OTA** | `AppUpdateManager.java` queries `Yhoanes/kilo-android` releases, renders markdown release notes natively in **Settings &rarr; About**, and verifies the downloaded APK's RSA-4096 signing certificate SHA-256 before in-place installation. |
 | **Gradle-Free Deterministic Builder** | `build.py` orchestrates a reproducible 12-phase build (`aapt`, `javac --release 17`, `D8/R8`, `zipalign -P 16 4`, `apksigner` v3 RSA-4096) and automatically reassembles GitHub-safe `<=70 MiB` `.part-*` archive chunks on Windows, Linux, and macOS. |
 
@@ -155,7 +155,7 @@ Open **Settings &rarr; Agent Behavior (`🏠`) &rarr; `+ Add`** to browse all **
 | **OS Version** | Android 9.0 Pie (`API 28`) | Android 12 – 16+ (16 KB page-size ready) |
 | **CPU Architecture** | `arm64-v8a` (`aarch64`) | Snapdragon 8+ Gen 1 / 8 Gen 2+ / Tensor G3+ / Dimensity 9200+ |
 | **Memory (RAM)** | `4 GB` | `8 GB – 16 GB` (recommended for local GGUF models, Blender 5.0, Ghidra 12.1.4, or Chromium) |
-| **Free Storage** | `1.0 GB` (`~145 MiB` APK + extracted runtime) | `4 GB+` (when installing `openjdk-21`, `clang`, `rust`, local models, or Ghidra) |
+| **Free Storage** | `1.0 GB` (`~150 MiB` APK + extracted runtime) | `4 GB+` (when installing `openjdk-21`, `clang`, `rust`, local models, or Ghidra) |
 | **Root Access** | **Not Required** | Optional **ADB Bridge** or **Shizuku** (`rish`) for `uid=2000(shell)` |
 
 ---
@@ -163,14 +163,14 @@ Open **Settings &rarr; Agent Behavior (`🏠`) &rarr; `+ Add`** to browse all **
 ## Installation &amp; Building From Source
 
 ### Option A — Install Official Signed Release APK (OTA-Enabled)
-1. Download `Kilo-v1.0.0-r1.apk` from [**GitHub Releases**](https://github.com/Yhoanes/kilo-android/releases/latest).
+1. Download `Kilo-v1.0.0-r2.apk` from [**GitHub Releases**](https://github.com/Yhoanes/kilo-android/releases/latest).
 2. Install on your Android tablet or phone (future updates install seamlessly in-place via **Settings &rarr; About &rarr; Check for updates** while preserving all accounts, sessions, encrypted credentials, installed MCP plugins, and workspaces):
    ```bash
    # Via ADB from PC:
-   adb install -r Kilo-v1.0.0-r1.apk
+   adb install -r Kilo-v1.0.0-r2.apk
 
    # Or on-device via Shizuku / ADB Bridge:
-   rish -c "pm install -r /sdcard/Download/Kilo-v1.0.0-r1.apk"
+   rish -c "pm install -r /sdcard/Download/Kilo-v1.0.0-r2.apk"
    ```
 
 ### Option B — Gradle-Free Deterministic Build Pipeline
@@ -185,10 +185,10 @@ Place your production signing configuration at `../.kilo-keystore/keystore.env` 
 git clone https://github.com/Yhoanes/kilo-android.git
 cd kilo-android
 
-# Production Release APK -> dist/Kilo-v1.0.0-r1.apk (package: com.kl.ide, port: 45257, RSA-4096 v3)
+# Production Release APK -> dist/Kilo-v1.0.0-r2.apk (package: com.kl.ide, port: 45257, RSA-4096 v3)
 python build.py
 
-# Side-by-Side Dev APK -> dist/Kilo-dev-v1.0.0-r1.apk (package: com.kl.dev, port: 45258)
+# Side-by-Side Dev APK -> dist/Kilo-dev-v1.0.0-r2.apk (package: com.kl.dev, port: 45258)
 python build.py --dev
 ```
 
